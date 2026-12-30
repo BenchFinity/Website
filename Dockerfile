@@ -1,14 +1,14 @@
 # glibc Node toolchain, nonroot user, digest-pinned to match Workbench's
 # Chainguard base-image posture. Next SSR needs Node in the final image, so this
 # uses the Node runtime instead of Workbench's static nginx runtime.
-FROM cgr.dev/chainguard/node:latest-dev@sha256:d8d07c3a2f262b5fd411f326c4e00addc63a0a347ad2fcb51cac85ba975600de AS deps
+FROM cgr.dev/chainguard/node:latest-dev@sha256:43a76755b3e89cec4b18bb98b923c49d74b09e9f654358360295197b42f02c6d AS deps
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
 
 COPY package.json package-lock.json ./
 RUN npm ci
 
-FROM cgr.dev/chainguard/node:latest-dev@sha256:d8d07c3a2f262b5fd411f326c4e00addc63a0a347ad2fcb51cac85ba975600de AS builder
+FROM cgr.dev/chainguard/node:latest-dev@sha256:43a76755b3e89cec4b18bb98b923c49d74b09e9f654358360295197b42f02c6d AS builder
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
 
@@ -16,7 +16,7 @@ COPY --chown=node:node --from=deps /app/node_modules ./node_modules
 COPY --chown=node:node . .
 RUN npm run build
 
-FROM cgr.dev/chainguard/node@sha256:a449e368255849f02b2c526bfdcbd3c144696e580f3ca2cdc77d43766f9d7db2 AS runner
+FROM cgr.dev/chainguard/node@sha256:707831aeb4f176a0acc04436a846375386fed235be646d51828ba1cce53afa52 AS runner
 ENV HOSTNAME=0.0.0.0
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
